@@ -118,6 +118,11 @@ python3 tools/build-standalone.py _site/two-point-georef.html
 The script pins the library files by hash, so changing a version in
 `index.html` means updating the hash there and `tools/licenses.txt`.
 
+## Licence
+
+MIT, see `LICENSE`. That covers the code here; the example image and the
+libraries keep their own terms (see Credits and `tools/licenses.txt`).
+
 ## Credits
 
 - Front-page image: the world texture from the rgl package,

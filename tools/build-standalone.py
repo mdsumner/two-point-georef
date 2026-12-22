@@ -22,6 +22,7 @@ SHA256 = {
 NOTICE = """<!--
   Two-point georeference, single-file copy.
   Source and latest version: https://github.com/mdsumner/two-point-georef
+@@LICENSE@@
   Includes the libraries below, under their own licences.
 
 @@LICENSES@@-->
@@ -58,7 +59,7 @@ html = re.sub(r'<a id="download".*?</a>\n', "", html, flags=re.S)             # 
 html = re.sub(r'<link rel="stylesheet" href="([^"]+)">', lambda m: "<style>\n" + fetch(m[1]) + "\n</style>", html)
 html = re.sub(r'<script src="([^"]+)"></script>', script, html)
 html = html.replace("<script>", embedded() + "<script>", 1)
-html = html.replace("<head>\n", "<head>\n" + NOTICE.replace("@@LICENSES@@", (ROOT / "tools/licenses.txt").read_text(encoding="utf-8")), 1)
+html = html.replace("<head>\n", "<head>\n" + NOTICE.replace("@@LICENSE@@", (ROOT / "LICENSE").read_text(encoding="utf-8")).replace("@@LICENSES@@", (ROOT / "tools/licenses.txt").read_text(encoding="utf-8")), 1)
 
 out = Path(sys.argv[1])
 out.parent.mkdir(parents=True, exist_ok=True)
