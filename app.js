@@ -99,7 +99,7 @@ function currentCrs() { const c = candidates(); return c.find(x => x.key === $("
 const fwd = (def, ll) => def.forward(ll.lng, ll.lat);
 const inv = (def, xy) => { const p = def.inverse(xy[0], xy[1]); return L.latLng(p[1], p[0]); };
 
-/* ---------- the derivation: two points, north-up, independent x and y resolution ---------- */
+/* ---------- the derivation: two points, rows and columns along the CRS axes, independent x and y resolution ---------- */
 function solve(def) {
   const a = S.pts.A, b = S.pts.B;
   if (!(S.W && a.img && a.map && b.img && b.map)) return null;
@@ -222,7 +222,7 @@ function render() {
   const w = [];
   if (Math.abs(s.dc) < 0.15 * S.W) w.push("A and B are close in column, so x res is weakly constrained.");
   if (Math.abs(s.dr) < 0.15 * S.H) w.push("A and B are close in row, so y res is weakly constrained.");
-  if (off >= 0.03 && s.xres > 0 && s.yres > 0) w.push("Pixels that are not square mean the wrong CRS, a sheet that is not north-up, or a misplaced point. Compare the CRS table.");
+  if (off >= 0.03 && s.xres > 0 && s.yres > 0) w.push("Pixels that are not square mean the wrong CRS, a sheet turned relative to that CRS's axes, or a misplaced point. Compare the CRS table.");
   W.textContent = w.join(" ");
   outputs(s);
 
@@ -269,7 +269,7 @@ function outputs(s) {
   box.innerHTML = "";
   if (s.xres < 0 || s.yres < 0) {
     const n = document.createElement("p"); n.className = "note"; n.style.margin = "0";
-    n.textContent = "This fit is flipped. --bbox always writes a north-up result, so only the -a_ullr forms can express it.";
+    n.textContent = "This fit is flipped. --bbox always writes y decreasing down the rows, so only the -a_ullr forms can express it.";
     box.append(n);
   }
   for (const [label, text] of items) {

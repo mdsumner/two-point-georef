@@ -31,7 +31,8 @@ image included, stays in the browser.
 - **Link views**: once A and B are placed, panning or zooming one pane drives
   the other.
 - **Which CRS fits?**: pixel shape (y res over x res) and the C misfit for each
-  candidate CRS. A north-up sheet in the right CRS has square pixels.
+  candidate CRS. An image whose rows and columns run along the axes of the
+  right CRS has square pixels.
 - **Overlay**: the image drawn on the reference map through a triangle mesh,
   so it bends the way the chosen CRS says it should.
 - **Apply it**: a `gdal raster pipeline` with an `edit` step, the older
@@ -100,8 +101,11 @@ known answer beside the derived one. `index.html#your-id` links straight to it.
   TIFFs to PNG first.
 - Browsers apply EXIF orientation and GDAL does not, so a rotated photo can
   have ncol and nrow swapped relative to GDAL.
-- Two points assume a north-up sheet. Rotation shows up as pixels that are not
-  square, or as a C misfit; it is not solved for.
+- Two points assume the image's rows and columns run along the x and y axes
+  of the chosen CRS. That is not the same as north being up: in a polar
+  stereographic CRS such an image has north pointing at the pole, a different
+  direction in every corner. Rotation relative to the CRS axes shows up as
+  pixels that are not square, or as a C misfit; it is not solved for.
 - The overlay is a mesh approximation and is clamped to +/-85 degrees latitude.
 - Place search uses the public Nominatim service and the default imagery is a
   public tile service; both are for light use.
