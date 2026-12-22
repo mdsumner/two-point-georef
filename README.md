@@ -9,8 +9,13 @@ the extent falls out of them. A third point checks the result.
 
 ## Run it
 
-Open `index.html` in a browser, or serve the folder with any static server, or
-publish it with GitHub Pages. There is no build step.
+- **Online**: <https://mdsumner.github.io/two-point-georef/>
+- **Download**: save
+  [two-point-georef.html](https://mdsumner.github.io/two-point-georef/two-point-georef.html)
+  (or use "Download this page" on the site) and open it from disk. It is one
+  file with the scripts and example images inside.
+- **From a clone**: open `index.html`, or serve the folder with any static
+  server. There is no build step.
 
 The reference map needs network access for its tiles. Everything else, the
 image included, stays in the browser.
@@ -60,6 +65,7 @@ app.js                panes, points, derivation, overlay, linked views
 crs.js                the CRS seam (see below)
 examples/examples.js  the example list
 examples/world.png    the front-page example image
+tools/                packs the page into the single-file download
 ```
 
 ## The CRS seam
@@ -99,6 +105,18 @@ known answer beside the derived one. `index.html#your-id` links straight to it.
 - The overlay is a mesh approximation and is clamped to +/-85 degrees latitude.
 - Place search uses the public Nominatim service and the default imagery is a
   public tile service; both are for light use.
+
+## Publishing
+
+Each push to `main` runs `.github/workflows/pages.yml`, which builds the
+single-file download and deploys it with the site. To build it locally:
+
+```
+python3 tools/build-standalone.py _site/two-point-georef.html
+```
+
+The script pins the library files by hash, so changing a version in
+`index.html` means updating the hash there and `tools/licenses.txt`.
 
 ## Credits
 

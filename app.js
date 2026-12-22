@@ -354,7 +354,8 @@ function loadFile(file) {
 }
 function loadExample(id) {
   const ex = (window.EXAMPLES || []).find(e => e.id === id); if (!ex) return;
-  showImage(ex.image, ex.image.split("/").pop(), ex);
+  /* the single-file download carries its images inline, keyed by path */
+  showImage((window.EMBEDDED || {})[ex.image] || ex.image, ex.image.split("/").pop(), ex);
   try { history.replaceState(null, "", "#" + ex.id); } catch (e) {}
 }
 

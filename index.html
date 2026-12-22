@@ -36,6 +36,7 @@ input[type=text],select{background:var(--panel);border:1px solid var(--line);bor
 .bar h1{font-size:16px;font-weight:600;margin:0 6px 0 0}
 .grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .grp label{color:var(--muted);font-size:12px}
+.bar a{color:var(--b);font-size:13px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
 .seg button{border:0;border-radius:0;padding:5px 12px;font-weight:600}
 .seg button+button{border-left:1px solid var(--line)}
@@ -143,6 +144,10 @@ pre{margin:0;font:12.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anyw
     <label class="check" for="link"><input id="link" type="checkbox" checked disabled><span>Link views</span></label>
     <label for="opacity">Overlay</label>
     <input id="opacity" type="range" min="0" max="100" value="0" aria-label="Overlay opacity">
+  </div>
+  <div class="grp">
+<a id="download" href="two-point-georef.html" download>Download this page</a>
+    <a href="https://github.com/mdsumner/two-point-georef">Source</a>
   </div>
   <div id="hint" role="status">&nbsp;</div>
 </header>
