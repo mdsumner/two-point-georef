@@ -329,7 +329,7 @@ function showImage(src, name, example) {
     if (example) {
       const key = exampleCrsKey(example);
       $("crs").value = key; if (key === "custom") $("custom").value = example.crs;
-      $("custom").style.display = key === "custom" ? "" : "none";
+      $("custom").style.display = key === "custom" ? "inline-block" : "none";
       if (example.view) { busy = true; refMap.setView(example.view.center, example.view.zoom, { animate: false }); busy = false; }
       const p = st.querySelector("p"); p.textContent = "";
       const b = document.createElement("b"); b.textContent = example.title + ". "; p.append(b, example.story + " ");
@@ -396,7 +396,7 @@ refMap.on("moveend", () => { if (!S.pts.A.map && !S.pts.B.map) render(); });
 
 document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => setActive(b.dataset.p)));
 $("clear").addEventListener("click", clearPts);
-$("crs").addEventListener("change", () => { $("custom").style.display = $("crs").value === "custom" ? "" : "none"; render(); });
+$("crs").addEventListener("change", () => { $("custom").style.display = $("crs").value === "custom" ? "inline-block" : "none"; render(); });
 $("custom").addEventListener("input", render);
 $("opacity").addEventListener("input", e => {
   const o = e.target.value / 100;
